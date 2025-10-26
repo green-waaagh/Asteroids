@@ -20,6 +20,7 @@ def main():
 
         screen.fill("black")
         player_one.draw(screen)
+        player_one.update(dt)
         pygame.display.flip()
 
         # limit the framerate to 60 FPS
