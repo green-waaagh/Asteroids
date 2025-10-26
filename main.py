@@ -22,7 +22,7 @@ def main():
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
     Shot.containers = (shots, updatable, drawable)
-    
+
     player_one = Player( SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 )
     asteroids_field = AsteroidField()
 
@@ -37,6 +37,12 @@ def main():
             if player_one.collide(asteroid):
                 print("Game over!")
                 sys.exit(0)
+
+        for asteroid in asteroids:
+            for shot in shots:
+                if shot.collide(asteroid):
+                    asteroid.kill()
+                    shot.kill()
 
         screen.fill("black")
         
