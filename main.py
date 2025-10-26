@@ -10,17 +10,26 @@ def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     fpsClock = pygame.time.Clock()
-    player_one = Player( SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 )
+    
     dt = 0
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+
+    player_one = Player( SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 )
 
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
 
+        updatable.update(dt)
+        
         screen.fill("black")
-        player_one.draw(screen)
-        player_one.update(dt)
+        
+        for item in drawable:
+            item.draw(screen)
+        
         pygame.display.flip()
 
         # limit the framerate to 60 FPS
